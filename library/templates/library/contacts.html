@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Контакты и команда — BookLoop{% endblock %}
+{% block content %}
+<section class="container page-section">
+    <div class="section-heading">
+        <h1>Как связаться с нами</h1>
+        <span class="muted">всегда открыты к обратной связи</span>
+    </div>
+
+    <div class="detail-grid">
+        <article class="detail-card">
+            <h2>Контакты проекта</h2>
+            <ul>
+                <li>Email: <a href="mailto:{{ company.contact_email }}">{{ company.contact_email }}</a></li>
+                <li>Телефон: <a href="tel:{{ company.contact_phone }}">{{ company.contact_phone }}</a></li>
+                <li>Telegram: <a href="https://t.me/{{ company.contact_telegram|cut:'@' }}" target="_blank" rel="noreferrer">{{ company.contact_telegram }}</a></li>
+                <li>Адрес: {{ company.contact_address }}</li>
+                <li>График: {{ company.contact_hours }}</li>
+            </ul>
+            <p class="muted">Используйте эти контакты, чтобы запросить доступ к прототипу, договориться о пользовательском тестировании или предложить партнёрство.</p>
+        </article>
+        <article class="detail-card">
+            <h2>Запрос медиа-набора</h2>
+            <p>Нужны логотип, иконки или питч для презентации? Напишите нам и мы пришлём пакет с материалами.</p>
+            <a class="button button--primary" href="mailto:{{ company.contact_email }}?subject=Запрос%20презентации">Получить презентацию</a>
+        </article>
+    </div>
+
+    <section style="margin-top:3rem;">
+        <h2>Кто делает BookLoop</h2>
+        <div class="team-grid">
+            {% for member in team %}
+            <article class="team-card">
+                <div class="team-card__photo">
+                    {% if member.photo %}
+                        <img src="{{ member.photo.url }}" alt="{{ member.name }}">
+                    {% else %}
+                        <img src="{% static 'library/team-placeholder.png' %}" alt="{{ member.name }}">
+                    {% endif %}
+                </div>
+                <h3>{{ member.name }}</h3>
+                <p class="muted">{{ member.role }}</p>
+                <p>{{ member.focus }}</p>
+            </article>
+            {% endfor %}
+        </div>
+    </section>
+</section>
+{% endblock %}

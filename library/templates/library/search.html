@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block title %}Поиск по каталогу — BookLoop{% endblock %}
+{% block content %}
+<section class="container page-section" style="padding: 1.5rem;">
+    <article class="search-box">
+        <h1>Поиск по ключевым словам</h1>
+        <p class="muted">Поисковая выдача собрана заранее. Наберите, например, «sci-fi», «роман» или «нон-фикшн».</p>
+        <form method="get" action="{% url 'library:search' %}">
+            <input type="text" name="q" placeholder="Что хотите найти?" value="{{ query }}">
+            <button class="button button--primary" type="submit">Найти</button>
+        </form>
+        <div class="keyword-cloud" style="margin-top:1rem;">
+            {% for keyword in keywords %}
+                <span>{{ keyword }}</span>
+            {% endfor %}
+        </div>
+    </article>
+
+    {% if results %}
+        <div class="section-heading">
+            <h2>Результаты для «{{ query }}»</h2>
+            <span class="muted">{{ results|length }} совпадений</span>
+        </div>
+        <div class="cards-grid">
+            {% for book in results %}
+            <a class="book-card book-card--link" href="{% url 'library:book_detail' slug=book.slug %}">
+                <div class="book-cover" style="background: {{ book.cover_pattern }};">
+                    <p class="muted">{{ book.author }}</p>
+                    <h3>{{ book.title }}</h3>
+                </div>
+                <p>{{ book.description }}</p>
+            </a>
+            {% endfor %}
+        </div>
+    
+    {% endif %}
+</section>
+{% endblock %}

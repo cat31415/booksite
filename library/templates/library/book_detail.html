@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+{% block title %}{{ book.title }} — BookLoop{% endblock %}
+{% block content %}
+<section class="book-detail">
+    <div class="container detail-grid">
+        <article class="detail-card">
+            <div class="book-cover" style="background: {{ book.cover_pattern }}; margin-bottom:1.5rem;">
+                <div>
+                    <p class="muted">{{ book.author }}</p>
+                    <h1>{{ book.title }}</h1>
+                </div>
+                <div class="tags">
+                    {% for tag in book.tag_list %}
+                        <span class="tag">{{ tag }}</span>
+                    {% endfor %}
+                </div>
+            </div>
+            <p>{{ book.description }}</p>
+            <ul>
+                <li><strong>Город:</strong> {{ book.city }}</li>
+                <li><strong>Состояние:</strong> {{ book.condition }}</li>
+            </ul>
+        </article>
+        <aside class="detail-card">
+            <h2>Контакты владельца</h2>
+            <div class="contact-card">
+                <p><strong>{{ book.owner_name }}</strong></p>
+                <p>email: <a href="mailto:{{ book.owner_email }}">{{ book.owner_email }}</a></p>
+                <p>телефон: <a href="tel:{{ book.owner_phone }}">{{ book.owner_phone }}</a></p>
+            </div>
+            <p class="muted">Свяжитесь с владельцем и договоритесь об обмене или временном чтении. В демо приложении контакты статичны.</p>
+            <a class="button button--primary" href="mailto:{{ book.owner_email }}">Написать владельцу</a>
+        </aside>
+    </div>
+</section>
+
+<section class="container">
+    <div class="section-heading">
+        <h2>Похожие книги</h2>
+        {% if first_tag %}
+            <a href="{% url 'library:search' %}?q={{ first_tag }}">Поиск по тегу</a>
+        {% endif %}
+    </div>
+    <div class="scroll-row related-scroll">
+        {% for related in related_books %}
+        <a class="book-card book-card--link scroll-card" href="{% url 'library:book_detail' slug=related.slug %}">
+            <div class="book-cover" style="background: {{ related.cover_pattern }};">
+                <p class="muted">{{ related.author }}</p>
+                <h3>{{ related.title }}</h3>
+            </div>
+                <div class="tags">
+                    {% for tag in related.tag_list %}
+                        <span class="tag">{{ tag }}</span>
+                    {% endfor %}
+                </div>
+            <p>{{ related.description }}</p>
+        </a>
+        {% empty %}
+        <div class="empty-state">
+            <p>Это уникальная книга в каталоге! Попробуйте вернуться назад и выбрать другую подборку.</p>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

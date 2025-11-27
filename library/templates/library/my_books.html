@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+{% block title %}Мои книги — BookLoop{% endblock %}
+{% block content %}
+<section class="container page-section">
+    <div class="section-heading">
+        <h1>Моя полка</h1>
+        <span class="muted">{{ owned_books|length }} активные книги</span>
+    </div>
+    <div class="segmented-control segmented-control--sticky">
+        <a href="{% url 'library:my_books' %}?mode=exchange" class="segmented-control__button {% if active_mode == 'exchange' %}is-active{% endif %}">Хочу обменять</a>
+        <a href="{% url 'library:my_books' %}?mode=wishlist" class="segmented-control__button {% if active_mode == 'wishlist' %}is-active{% endif %}">Хочу прочитать</a>
+    </div>
+
+    {% if active_mode == 'exchange' %}
+        <div class="cards-grid" style="margin:2rem 0;">
+            {% for book in owned_books %}
+            <a class="book-card book-card--link" href="{% url 'library:book_detail' slug=book.slug %}">
+                <div class="book-cover" style="background: {{ book.cover_pattern }};">
+                    <div>
+                        <p class="muted">{{ book.author }}</p>
+                        <h3>{{ book.title }}</h3>
+                    </div>
+                    <span class="tag">{{ book.condition }}</span>
+                </div>
+                <p>{{ book.description }}</p>
+                <p class="muted">{{ book.city }}</p>
+            </a>
+            {% empty %}
+            <div class="empty-state">
+                <p>Пока нет активных книг для обмена. Добавьте первую — и она появится здесь.</p>
+            </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="cards-grid" style="margin:2rem 0;">
+            {% for book in next_reads %}
+            <a class="book-card book-card--link" href="{% url 'library:book_detail' slug=book.slug %}">
+                <div class="book-cover" style="background: {{ book.cover_pattern }};">
+                    <h3>{{ book.title }}</h3>
+                </div>
+                <p class="muted">{{ book.author }}</p>
+                <p>Добавьте книгу в очередь обменов, когда будете готовы.</p>
+            </a>
+            {% empty %}
+            <div class="empty-state">
+                <p>Список для чтения пуст. Добавьте книги, чтобы не забыть о них.</p>
+            </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+</section>
+{% endblock %}

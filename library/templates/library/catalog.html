@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+{% block title %}Каталог книг — BookLoop{% endblock %}
+{% block content %}
+<section class="container page-section">
+    <div class="section-heading">
+        <div>
+            <h1>Каталог BookLoop</h1>
+        </div>
+        <a href="{% url 'library:search' %}">Искать по ключевым словам →</a>
+    </div>
+    <p class="muted">Каждую книгу можно открыть, чтобы увидеть описание, контакты владельца и похожие предложения. Каталог статичен, поэтому идеально подходит для презентации MVP.</p>
+    <div class="cards-grid catalog-grid" style="margin-top:2rem;">
+        {% for book in books %}
+        <a class="book-card book-card--link" href="{% url 'library:book_detail' slug=book.slug %}">
+            <div class="book-cover" style="background: {{ book.cover_pattern }};">
+                <div>
+                    <p class="muted">{{ book.author }}</p>
+                    <h3>{{ book.title }}</h3>
+                </div>
+                <div class="tags">
+                    {% for tag in book.tag_list %}
+                        <span class="tag">{{ tag }}</span>
+                    {% endfor %}
+                </div>
+            </div>
+            <p>{{ book.description }}</p>
+            <p class="muted">{{ book.city }} · Состояние: {{ book.condition }}</p>
+        </a>
+        {% endfor %}
+    </div>
+    {% if paginator.num_pages > 1 %}
+    <nav class="pagination" aria-label="Навигация по каталогу">
+        {% if page_obj.has_previous %}
+            <a class="page-link" href="?page={{ page_obj.previous_page_number }}">← Назад</a>
+        {% endif %}
+        {% for num in paginator.page_range %}
+            {% if num == page_obj.number %}
+                <span class="page-link page-link--active">{{ num }}</span>
+            {% elif num >= page_obj.number|add:'-2' and num <= page_obj.number|add:'2' %}
+                <a class="page-link" href="?page={{ num }}">{{ num }}</a>
+            {% endif %}
+        {% endfor %}
+        {% if page_obj.has_next %}
+            <a class="page-link" href="?page={{ page_obj.next_page_number }}">Вперёд →</a>
+        {% endif %}
+    </nav>
+    {% endif %}
+</section>
+{% endblock %}

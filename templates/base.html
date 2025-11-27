@@ -1,0 +1,66 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}BookLoop — обмен книгами{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'library/styles.css' %}">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="/" class="logo">BookLoop</a>
+            <button class="nav-toggle" type="button" aria-controls="primary-nav" aria-expanded="false">
+                <span class="nav-toggle__bars"></span>
+                <span>Меню</span>
+            </button>
+            <nav class="main-nav" id="primary-nav">
+                <a href="/" class="nav-link">О компании</a>
+                <a href="{% url 'library:catalog' %}" class="nav-link">Каталог</a>
+                <a href="{% url 'library:search' %}" class="nav-link">Поиск</a>
+                <a href="{% url 'library:my_books' %}" class="nav-link">Мои книги</a>
+                <a href="{% url 'library:contacts' %}" class="nav-link">Контакты</a>
+                <a href="{% url 'library:my_books' %}" class="button button--ghost nav-cta">Добавить книгу</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-grid">
+            <div>
+                <h3>BookLoop</h3>
+                <p>Экспериментальный прототип обмена книгами: развиваем культуру чтения и комьюнити.</p>
+            </div>
+            <div>
+                <p class="muted">Пишите нам</p>
+                <a href="mailto:team@bookloop.example.com">team@bookloop.example.com</a>
+            </div>
+            <div>
+                <p class="muted">Телеграм</p>
+                <a href="https://t.me/bookloop_support" target="_blank" rel="noreferrer">@bookloop_support</a>
+            </div>
+        </div>
+    </footer>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const toggle = document.querySelector('.nav-toggle');
+            const nav = document.getElementById('primary-nav');
+            if (!toggle || !nav) {
+                return;
+            }
+            toggle.addEventListener('click', function () {
+                const isOpen = nav.classList.toggle('is-open');
+                toggle.setAttribute('aria-expanded', String(isOpen));
+            });
+        });
+    </script>
+</body>
+</html>

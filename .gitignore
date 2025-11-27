@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+*.pyc
+db.sqlite3
+runserver.log
+media/
+static/team/*.jpg
